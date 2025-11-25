@@ -22,8 +22,12 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets)
 find_package(GDCM REQUIRED)
+
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    add_definitions(-DDEBUG)
+endif()
 
 add_executable(QtImageOverlay
     src/main.cpp
@@ -40,7 +44,7 @@ target_include_directories(QtImageOverlay PRIVATE
     include/gui
 )
 
-target_link_libraries(QtImageOverlay PRIVATE Qt6::Widgets gdcmMSFF)
+target_link_libraries(QtImageOverlay PRIVATE Qt6::Core Qt6::Widgets gdcmMSFF)
 
 find_program(CLANG_TIDY_EXE
     NAMES clang-tidy clang-tidy-15 clang-tidy-16

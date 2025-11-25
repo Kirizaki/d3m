@@ -1,19 +1,25 @@
 #!/bin/bash
 set -e  # Exit on any error
+source .env
 
 # -------------------------------
 # Configuration
 # -------------------------------
 BUILD_DIR="build"
+BUILD_TYPE=Release
 RUN_CLANG_FORMAT=false   # set true to auto-format
-RUN_CLANG_TIDY=false    # set true to auto-run clang-tidy
-CLEAN_BUILD=false       # set true to delete old build folder
+RUN_CLANG_TIDY=false     # set true to auto-run clang-tidy
+CLEAN_BUILD=false        # set true to delete old build folder
 
 # -------------------------------
 # Parse arguments
 # -------------------------------
 for arg in "$@"; do
     case $arg in
+        --debug)
+            BUILD_TYPE=Debug
+            shift
+            ;;
         --format)
             RUN_CLANG_FORMAT=true
             shift
@@ -55,7 +61,7 @@ mkdir -p "$BUILD_DIR"
 # Configure CMake
 # -------------------------------
 echo "Configuring CMake..."
-cmake -S . -B "$BUILD_DIR"
+cmake -S . -B "$BUILD_DIR" -DCMAKE_BUILD_TYPE="$BUILD_TYPE"
 
 # -------------------------------
 # Build project
