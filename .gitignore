@@ -55,3 +55,6 @@ res
 .DS_Store
 *.html
 fixes.yaml
+res/*
+.qt/*
+.vscode/*

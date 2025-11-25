@@ -243,8 +243,8 @@ QWidget* MainWindow::createToolBarWidget() {
 }
 
 void MainWindow::onLoadDicomSeries() {
-    // QString dirPath = QFileDialog::getExistingDirectory(this, "Select DICOM Series Folder");
-    auto dirPath = QString("/Users/greg/repo/mri/gk/");
+    QString dirPath = QFileDialog::getExistingDirectory(this, "Select DICOM Series Folder");
+    // auto dirPath = QString("/Users/greg/Documents//mri/gk/");
     if (dirPath.isEmpty()) return;
 
     QDir dir(dirPath);
